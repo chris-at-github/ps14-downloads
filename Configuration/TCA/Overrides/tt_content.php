@@ -1,30 +1,24 @@
 <?php
 
-// ---------------------------------------------------------------------------------------------------------------------
-// Modul in TYPO3 tt_content registrieren
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPlugin(
-	array(
-		'LLL:EXT:ps14_downloads/Resources/Private/Language/locallang_tca.xlf:title',
-		'ps14_downloads',
-		'ps14-module-downloads'
-	),
-	'CType',
-	'ps14_downloads'
-);
+declare(strict_types=1);
 
-// ---------------------------------------------------------------------------------------------------------------------
-// Modul TCA anpassen
+use Ps14\Foundation\Service\TcaService;
 
-// Felddefinitionen
-$GLOBALS['TCA']['tt_content']['types']['ps14_downloads']['showitem'] = \Ps14\Site\Service\TcaService::getShowitem(
-	['general', 'appearance', 'language', 'access', 'categories', 'notes', 'extended'],
-	[
-		'general' => '--palette--;;general, --palette--;;headers, --palette--;;foundation_identifier, bodytext, tx_foundation_file,'
-	]
-);
+defined('TYPO3') or die();
 
-// Bodytext mit CKEditor rendern
-$GLOBALS['TCA']['tt_content']['types']['ps14_downloads']['columnsOverrides']['bodytext']['config'] = [
-	'enableRichtext' => true,
-	'richtextConfiguration' => 'ps14Default',
-];
+(static function (): void {
+    // -----------------------------------------------------------------------------------------------------------------
+    // Dateilinks (uploads): Formular wie die foundation-Elemente, Einleitungstext mit RTE, Dateien im eigenen Tab
+    $GLOBALS['TCA']['tt_content']['types']['uploads']['showitem'] = TcaService::getShowitem(
+        ['general', 'media', 'appearance', 'language', 'access', 'categories', 'notes', 'extended'],
+        [
+            'media' => [
+                'label' => 'core.form.tabs:media',
+                'fields' => '--palette--;;uploads, --palette--;;uploadslayout,',
+            ],
+        ]
+    );
+
+    $GLOBALS['TCA']['tt_content']['types']['uploads']['columnsOverrides']['bodytext']['config']['enableRichtext'] = true;
+    $GLOBALS['TCA']['tt_content']['types']['uploads']['columnsOverrides']['bodytext']['config']['richtextConfiguration'] = 'ps14Default';
+})();

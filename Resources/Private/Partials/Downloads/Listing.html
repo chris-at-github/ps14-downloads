@@ -1,11 +1,15 @@
-<div xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" data-namespace-typo3-fluid="true">
-	<f:section name="Main">
-			<ul class="download-group">
-				<f:for each="{files}" as="file">
-					<li class="download-group__item download-item">
-						<f:render partial="Downloads/Item" section="Main" arguments="{_all}" />
-					</li>
-				</f:for>
-			</ul>
-	</f:section>
-</div>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" data-namespace-typo3-fluid="true">
+    <f:section name="Main">
+        <f:if condition="{downloads}">
+            <f:variable name="headerLayout">{fo:heading.auto(parent: data.header_layout, children: data.tx_foundation_elements_header)}</f:variable>
+
+            <ul class="downloads">
+                <f:for each="{downloads}" as="file">
+                    <li class="downloads__item">
+                        <f:render partial="Downloads/Item" section="Main" arguments="{file: file, data: data, headerLayout: headerLayout}" />
+                    </li>
+                </f:for>
+            </ul>
+        </f:if>
+    </f:section>
+</html>

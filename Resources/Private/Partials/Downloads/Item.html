@@ -1,42 +1,20 @@
-<div xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" data-namespace-typo3-fluid="true">
-	<f:section name="Main">
-		<f:render section="Variant{data.tx_foundation_variant -> fo:format.ucFirst()}" optional="1" arguments="{_all}">
-			<f:switch expression="{data.tx_foundation_elements_header}">
-				<f:case value="2">
-					<h2><f:render section="Link" arguments="{_all}" /></h2>
-				</f:case>
-				<f:case value="3">
-					<h3><f:render section="Link" arguments="{_all}" /></h3>
-				</f:case>
-				<f:case value="4">
-					<h4><f:render section="Link" arguments="{_all}" /></h4>
-				</f:case>
-				<f:defaultCase>
-					<f:render section="Link" arguments="{_all}" />
-				</f:defaultCase>
-			</f:switch>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers" xmlns:co="http://typo3.org/ns/Ps14/Component/Components/ComponentCollection" data-namespace-typo3-fluid="true">
+    <f:section name="Main">
+        <div class="download-item">
+            <co:heading layout="{headerLayout}" class="download-item__title">
+                <a class="download-item__link" href="{file.publicUrl}" target="_blank">{f:if(condition: file.title, then: file.title, else: file.name)}</a>
+            </co:heading>
 
-			<f:if condition="{file.description}">
-				<p class="download-item__description"><f:format.nl2br>{file.description}</f:format.nl2br></p>
-			</f:if>
+            <f:if condition="{data.uploads_description} && {file.description}">
+                <p class="download-item__description">{file.description -> f:format.nl2br()}</p>
+            </f:if>
 
-			<f:if condition="{file.properties.extension} || {file.properties.size}">
-				<ul class="download-item__properties">
-					<f:if condition="{file.properties.extension}">
-						<li class="download-item__property download-item__property--type">{file.properties.extension}</li>
-					</f:if>
-
-					<f:if condition="{file.properties.size}">
-						<li class="download-item__property download-item__property--size">{file.properties.size -> fo:format.fileSize()}</li>
-					</f:if>
-				</ul>
-			</f:if>
-		</f:render>
-	</f:section>
-
-	<f:section name="Link">
-		<a class="download-item__link" href="{f:uri.typolink(parameter: file.publicUrl)}" target="_blank">
-			<f:if condition="{file.title}">{file.title}</span></f:if>
-		</a>
-	</f:section>
-</div>
+            <ul class="download-item__properties">
+                <li class="download-item__property download-item__property--type">{file.extension}</li>
+                <f:if condition="{data.filelink_size}">
+                    <li class="download-item__property download-item__property--size">{file.size -> f:format.bytes()}</li>
+                </f:if>
+            </ul>
+        </div>
+    </f:section>
+</html>

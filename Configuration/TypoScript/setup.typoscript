@@ -1,33 +1,10 @@
 // ---------------------------------------------------------------------------------------------------------------------
-// tt_content Definition
-tt_content {
-	ps14_downloads =< lib.contentElement
-	ps14_downloads {
-		templateName = Downloads.html
-		layoutRootPaths {
-			10 = EXT:ps14_downloads/Resources/Private/Layouts/
-			20 = EXT:ps14_site/Resources/Private/Extensions/Downloads/Layouts/
-		}
+// Dateilinks (uploads) als Download-Liste. Die Dateien stehen in {downloads}: {files} belegt ps14_foundation
+// (tx_foundation_file) und ueberschreibt sonst die Dateien des Core-Processors.
+tt_content.uploads {
+  templateName = Downloads
+  templateRootPaths.50 = EXT:ps14_downloads/Resources/Private/Templates/Content/
+  partialRootPaths.50 = EXT:ps14_downloads/Resources/Private/Partials/
 
-		templateRootPaths {
-			10 = EXT:ps14_downloads/Resources/Private/Templates/
-			20 = EXT:ps14_site/Resources/Private/Extensions/Downloads/Templates/
-		}
-
-		partialRootPaths {
-			10 = EXT:ps14_downloads/Resources/Private/Partials/
-			20 = EXT:ps14_site/Resources/Private/Extensions/Downloads/Partials/
-			30 = EXT:ps14_foundation/Resources/Private/Partials/
-			40 = EXT:ps14_site/Resources/Private/Partials/
-		}
-
-		dataProcessing {
-			200 = Ps14\Foundation\DataProcessing\ModuleProcessor
-			200 {
-				importCss {
-					10 = /assets/css/modules/downloads.css
-				}
-			}
-		}
-	}
+  dataProcessing.10.as = downloads
 }
