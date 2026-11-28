@@ -1,0 +1,5 @@
+name: ps14/downloads
+label: 'Ps14 Downloads'
+# Loads after ps14_foundation (ps14 packages build on it), before ps14_site
+dependencies:
+  - foundation/settings

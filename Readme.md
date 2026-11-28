@@ -15,9 +15,9 @@ ps14_foundation mit `tx_foundation_file`.
 ## Installation
 
 1. `composer require ps14/ps14_downloads`
-2. TypoScript im Sitepackage einbinden:
-   `@import 'EXT:ps14_downloads/Configuration/TypoScript/setup.typoscript'`
-   in `ps14_site/Configuration/TypoScript/Extensions/Ps14Downloads.setup.typoscript`
+2. Site Set `ps14/downloads` in `packages/ps14_site/Configuration/Sets/Site/config.yaml`
+   unter `dependencies` eintragen (hängt von `foundation/settings` ab, lädt
+   danach: Foundation > ps14-Pakete > Sitepackage).
 3. Styles für die BEM-Blöcke `downloads` und `download-item` im Sitepackage.
 
 ## Anpassungen
